@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RCS Online-Bestellsystem",
+        "description": "Choose how to configure the caterer (tenant).",
+        "menu_options": {
+          "portal": "Discover from portal URL",
+          "manual": "Enter tenant id manually"
+        }
+      },
+      "portal": {
+        "title": "Portal URL",
+        "description": "Enter the address of your caterer's ordering portal. The tenant id and API endpoint are read automatically.",
+        "data": {
+          "portal_url": "Portal URL"
+        }
+      },
+      "manual": {
+        "title": "Tenant details",
+        "description": "Enter the tenant id (mandantId) and API base URL of the caterer.",
+        "data": {
+          "mandant_id": "Tenant id (mandantId)",
+          "api_url": "API base URL"
+        }
+      },
+      "credentials": {
+        "title": "Login",
+        "description": "Enter the customer number and password used on the ordering portal. One entry is created per child.",
+        "data": {
+          "login": "Customer number",
+          "password": "Password",
+          "name": "Name (optional)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate {name}",
+        "description": "The password for {name} is no longer valid. Please enter it again.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid customer number or password",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This child is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "unique_id_mismatch": "The login does not match the account being re-authenticated"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "actionable": {
+        "name": "Booking needed"
+      }
+    },
+    "calendar": {
+      "meals": {
+        "name": "Meals"
+      }
+    },
+    "sensor": {
+      "balance": {
+        "name": "Credit balance"
+      },
+      "next_booked_meal": {
+        "name": "Next booked meal"
+      },
+      "booked_this_week": {
+        "name": "Meals booked this week"
+      },
+      "actionable_days": {
+        "name": "Bookable unbooked days"
+      }
+    }
+  },
+  "services": {
+    "dismiss_day": {
+      "name": "Dismiss day",
+      "description": "Marks a bookable day as dismissed so it no longer triggers booking reminders.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "An RCS-OBS entity identifying the child."
+        },
+        "date": {
+          "name": "Date",
+          "description": "The day to dismiss."
+        }
+      }
+    },
+    "restore_day": {
+      "name": "Restore day",
+      "description": "Undoes a dismissal so the day can trigger booking reminders again.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "An RCS-OBS entity identifying the child."
+        },
+        "date": {
+          "name": "Date",
+          "description": "The day to restore."
+        }
+      }
+    },
+    "get_next_deadline": {
+      "name": "Get next deadline",
+      "description": "Returns the next order deadline (and still-bookable dates) for the targeted child(ren).",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "An RCS-OBS entity identifying the child."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Invalid customer number or password."
+    },
+    "update_failed": {
+      "message": "Error communicating with RCS-OBS: {error}"
+    },
+    "entity_not_found": {
+      "message": "Entity {entity_id} is not an RCS-OBS entity."
+    }
+  }
+}

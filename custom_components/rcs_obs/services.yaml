@@ -1,0 +1,39 @@
+dismiss_day:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          filter:
+            - integration: rcs_obs
+      example: calendar.rcs_obs_anna
+    date:
+      required: true
+      example: "2026-06-29"
+      selector:
+        date:
+
+restore_day:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          filter:
+            - integration: rcs_obs
+      example: calendar.rcs_obs_anna
+    date:
+      required: true
+      example: "2026-06-29"
+      selector:
+        date:
+
+get_next_deadline:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          filter:
+            - integration: rcs_obs
+      example: calendar.rcs_obs_anna

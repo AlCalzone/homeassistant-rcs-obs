@@ -1,0 +1,13 @@
+{
+  "domain": "rcs_obs",
+  "name": "RCS Online-Bestellsystem (Mensa/Kita)",
+  "codeowners": ["@dominicgriesel"],
+  "config_flow": true,
+  "documentation": "https://github.com/dominicgriesel/homeassistant-rcs-obs",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/dominicgriesel/homeassistant-rcs-obs/issues",
+  "loggers": ["custom_components.rcs_obs"],
+  "requirements": [],
+  "version": "0.1.0"
+}
