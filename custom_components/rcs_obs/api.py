@@ -265,7 +265,7 @@ class RcsObsClient:
             token=token,
             besteller_id=content["bestellerId"],
             mandant_id=content.get("mandantId", self._mandant_id),
-            guthaben=float(content.get("guthaben", 0.0)),
+            guthaben=float(content.get("guthaben") or 0.0),
             eater_name=teilnehmer.get("vorname"),
             facility=einrichtung.get("nameEinrichtung"),
             group=einrichtung.get("nameGruppe"),
